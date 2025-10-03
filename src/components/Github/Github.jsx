@@ -1,0 +1,24 @@
+import React, { useEffect, useState } from 'react'
+import { useLoaderData } from 'react-router-dom'
+
+function Github() {
+    const data=useLoaderData()
+    // const [data, setData]=useState({})
+    // useEffect(()=>{
+    //     fetch('https://api.github.com/users/rajatsingh900k')
+    //     .then((res)=>res.json())
+    //     .then((data)=>setData(data))
+    // },[])
+    return (
+        <div className='text-center m-4 bg-gray-600 text-white p-4 text-3xl'>Github Followers: {data.followers}
+            <img className='text-center' width={300} src={data.avatar_url} alt="git-image"/>
+        </div>
+    )
+}
+
+export default Github
+
+export const gtihubInfoLoader=async ()=>{
+    const response = await fetch('https://api.github.com/users/rajatsingh900k')
+    return response.json()
+}
